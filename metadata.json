@@ -1,0 +1,6 @@
+{
+  "name": "Siam Noir Spa Landing Page",
+  "description": "A landing page for Siam Noir - Thai Spa & Massage, featuring services, benefits, testimonials, and booking CTAs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,18 +1,35 @@
+import { useState } from 'react';
 import { ArrowRight, Flower2 } from 'lucide-react';
 
+const DESKTOP_HERO_IMAGE =
+  'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_fb618e7c720cf6f4-scaled.jpeg';
+const MOBILE_HERO_IMAGE =
+  'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-10_47_28-PM.png';
+
 export default function Hero() {
+  const [useFallback, setUseFallback] = useState(false);
+
   return (
     <section className="relative w-full bg-[#FDFBF7] pt-24 overflow-hidden">
       {/* Full Size / Full Width Image with Button Overlaid */}
       <div className="w-full relative">
-        <img 
-          src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-10_47_28-PM.png" 
-          alt="Siam Noir Thai Spa & Massage" 
-          className="w-full h-auto block"
-          onError={(e) => {
-            e.currentTarget.src = '/hero-banner.png';
-          }}
-        />
+        {useFallback ? (
+          <img
+            src="/hero-banner.png"
+            alt="Siam Noir Thai Spa & Massage"
+            className="w-full h-auto block"
+          />
+        ) : (
+          <picture className="block w-full">
+            <source media="(min-width: 768px)" srcSet={DESKTOP_HERO_IMAGE} />
+            <img
+              src={MOBILE_HERO_IMAGE}
+              alt="Siam Noir Thai Spa & Massage"
+              className="w-full h-auto block"
+              onError={() => setUseFallback(true)}
+            />
+          </picture>
+        )}
 
         {/* Discover Our Services Button on Image */}
         <div className="absolute bottom-6 sm:bottom-10 md:bottom-16 inset-x-0 flex justify-center z-10 px-4">

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Menu, X, Calendar, Flower2, ArrowRight } from 'lucide-react';
+import ReliableImage from './ReliableImage';
+import { IMAGES } from '../lib/images';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,7 +14,14 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-24">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <img src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-19-2026-10_19_47-PM.png" alt="Siam Noir Logo" className="h-14 md:h-16 w-auto" />
+            <ReliableImage
+              asset={IMAGES.logo}
+              alt="Siam Noir Logo"
+              className="h-14 md:h-16 w-auto"
+              pictureClassName="inline-block"
+              priority
+              isLogo
+            />
           </div>
 
           {/* Desktop Menu */}
@@ -43,10 +52,11 @@ export default function Navbar() {
         <div className="md:hidden fixed inset-0 w-screen h-[100dvh] z-[100] bg-[#111111] flex flex-col overflow-hidden">
           {/* Background Texture/Image */}
           <div className="absolute inset-0 z-0 opacity-30">
-            <img 
-              src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-              alt="Spa Background" 
+            <ReliableImage
+              asset={IMAGES.spaRoyal}
+              alt="Spa Background"
               className="w-full h-full object-cover"
+              priority
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/80 via-[#111111]/90 to-[#111111]"></div>
           </div>
@@ -60,11 +70,14 @@ export default function Navbar() {
           
           {/* Logo & Divider */}
           <div className="relative z-10 flex flex-col items-center mt-2 mb-10 px-6">
-            <img 
-              src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-19-2026-10_19_47-PM.png" 
-              alt="Siam Noir Logo" 
-              className="h-16 w-auto drop-shadow-2xl brightness-0 invert" 
-              style={{ filter: 'brightness(0) invert(1)' }} 
+            <ReliableImage
+              asset={IMAGES.logo}
+              alt="Siam Noir Logo"
+              className="h-16 w-auto drop-shadow-2xl brightness-0 invert"
+              pictureClassName="inline-block"
+              style={{ filter: 'brightness(0) invert(1)' }}
+              priority
+              isLogo
             />
             
             <div className="mt-8 flex items-center justify-center gap-3">

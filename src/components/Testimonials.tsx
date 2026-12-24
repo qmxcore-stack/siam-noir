@@ -1,5 +1,6 @@
 import { Star, Quote } from 'lucide-react';
 import { testimonials } from '../data';
+import ReliableImage from './ReliableImage';
 
 export default function Testimonials() {
   return (
@@ -22,7 +23,12 @@ export default function Testimonials() {
               </p>
               
               <div className="flex flex-col items-center mt-auto">
-                <img src={t.image} alt={t.name} className="w-16 h-16 rounded-full border-2 border-[#f0eee6] mb-4" />
+                <ReliableImage
+                  asset={t.image}
+                  alt={t.name}
+                  className="w-16 h-16 rounded-full object-cover border-2 border-[#f0eee6]"
+                  pictureClassName="block mb-4"
+                />
                 <div className="flex gap-1 mb-2">
                   {[...Array(t.rating)].map((_, i) => (
                     <Star key={i} size={16} className="fill-[#1a432b] text-[#1a432b]" />

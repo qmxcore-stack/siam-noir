@@ -1,6 +1,7 @@
 import { ReactNode, useState } from 'react';
 import { ArrowRight, User, Droplet, Circle, Footprints, Smile, Users, X } from 'lucide-react';
 import { services } from '../data';
+import ReliableImage from './ReliableImage';
 
 const iconMap: Record<string, ReactNode> = {
   'user': <User size={24} />,
@@ -30,9 +31,9 @@ export default function Services() {
           {services.map((service) => (
             <div key={service.id} className="bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.1)] transition-all flex flex-col group">
               <div className="relative h-64 overflow-hidden shrink-0">
-                <img 
-                  src={service.image} 
-                  alt={service.title} 
+                <ReliableImage
+                  asset={service.image}
+                  alt={service.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -74,10 +75,11 @@ export default function Services() {
             
             {/* Image */}
             <div className="h-48 sm:h-64 relative shrink-0">
-              <img 
-                src={selectedService.image} 
+              <ReliableImage
+                asset={selectedService.image}
                 alt={selectedService.title}
-                className="w-full h-full object-cover" 
+                className="w-full h-full object-cover"
+                priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
               

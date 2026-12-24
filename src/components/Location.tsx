@@ -1,4 +1,6 @@
 import { MapPin, Navigation } from 'lucide-react';
+import ReliableImage from './ReliableImage';
+import { IMAGES } from '../lib/images';
 
 export default function Location() {
   return (
@@ -17,26 +19,26 @@ export default function Location() {
             {/* Location Gallery */}
             <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 mb-12">
               <div className="rounded-[2rem] overflow-hidden shadow-lg h-64 md:h-72 border-[6px] border-white relative group">
-                <img 
-                  src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/13650f83-e61a-4aef-9e7b-eca9a47438de-1.png" 
-                  alt="Siam Noir Ambiance 1" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
+                <ReliableImage
+                  asset={IMAGES.locationAmbiance1}
+                  alt="Siam Noir Ambiance 1"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
                 />
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
               </div>
               <div className="rounded-[2rem] overflow-hidden shadow-lg h-64 md:h-72 border-[6px] border-white relative group md:-translate-y-4">
-                <img 
-                  src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/5d1833fe-8304-4b3d-a579-2fffab2fa4e6.png" 
-                  alt="Siam Noir Ambiance 2" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
+                <ReliableImage
+                  asset={IMAGES.locationAmbiance2}
+                  alt="Siam Noir Ambiance 2"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
                 />
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
               </div>
               <div className="rounded-[2rem] overflow-hidden shadow-lg h-64 md:h-72 border-[6px] border-white relative group">
-                <img 
-                  src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/902b29c4-f410-493b-a53e-984a778ede15.png" 
-                  alt="Siam Noir Ambiance 3" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
+                <ReliableImage
+                  asset={IMAGES.locationAmbiance3}
+                  alt="Siam Noir Ambiance 3"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
                 />
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
               </div>

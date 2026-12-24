@@ -1,4 +1,6 @@
 import { Users, Star, ThumbsUp, Calendar } from 'lucide-react';
+import ReliableImage from './ReliableImage';
+import { IMAGES } from '../lib/images';
 
 export default function About() {
   return (
@@ -8,9 +10,9 @@ export default function About() {
           
           <div className="w-full max-w-4xl mx-auto mb-16 relative">
             <div className="rounded-3xl overflow-hidden aspect-[21/9]">
-              <img 
-                src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
-                alt="Spa Interior" 
+              <ReliableImage
+                asset={IMAGES.spaRelax}
+                alt="Spa Interior"
                 className="w-full h-full object-cover"
               />
             </div>

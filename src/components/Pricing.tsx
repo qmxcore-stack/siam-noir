@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowRight, Sparkles, Coffee, User, Wind, Flame, Footprints, Flower2, Leaf } from 'lucide-react';
-import coupleMassageImg from '../assets/images/couple_massage_spa_1787239347841.jpg';
+import { ArrowRight, Sparkles, Coffee, User, Wind, Flame, Footprints, Flower2 } from 'lucide-react';
 import BookingModal from './BookingModal';
+import ReliableImage from './ReliableImage';
+import { IMAGES } from '../lib/images';
 
 const packages = [
   {
@@ -10,7 +11,7 @@ const packages = [
     desc: 'Basic session for stress relief',
     price: '99',
     duration: '60m',
-    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: IMAGES.spaRelax,
     features: [
       { icon: <Sparkles size={16} />, text: 'Traditional Thai Massage' },
       { icon: <Coffee size={16} />, text: 'Complimentary Herbal Drink' }
@@ -23,7 +24,7 @@ const packages = [
     price: '169',
     duration: '90m',
     isPopular: true,
-    image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: IMAGES.spaRejuvenate,
     features: [
       { icon: <Wind size={16} />, text: 'Aromatherapy Massage' },
       { icon: <User size={16} />, text: 'Head & Shoulder Massage' },
@@ -36,7 +37,7 @@ const packages = [
     desc: 'Full luxury spa experience',
     price: '249',
     duration: '120m',
-    image: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: IMAGES.spaRoyal,
     features: [
       { icon: <Flame size={16} />, text: 'Hot Stone Massage' },
       { icon: <Footprints size={16} />, text: 'Foot Reflexology' },
@@ -49,7 +50,7 @@ const packages = [
     desc: 'Special package for two',
     price: '349',
     duration: '120m',
-    image: coupleMassageImg,
+    image: IMAGES.packageCouple,
     features: [
       { icon: <Sparkles size={16} />, text: 'Traditional Thai Massage' },
       { icon: <User size={16} />, text: 'Head & Shoulder Massage' },
@@ -105,9 +106,9 @@ export default function Pricing() {
 
               {/* Image Section */}
               <div className="w-full sm:w-[40%] h-64 sm:h-auto shrink-0 relative">
-                <img 
-                  src={pkg.image} 
-                  alt={pkg.title} 
+                <ReliableImage
+                  asset={pkg.image}
+                  alt={pkg.title}
                   className="w-full h-full object-cover rounded-3xl relative z-10 border border-[#f0eee6]"
                 />
               </div>

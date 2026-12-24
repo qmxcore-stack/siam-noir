@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Crown, Sparkles, Tag, Leaf, Calendar, Gift, Heart } from 'lucide-react';
+import ReliableImage from './ReliableImage';
+import { IMAGES } from '../lib/images';
 
 export default function PromoModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,10 +34,11 @@ export default function PromoModal() {
         <div className="relative h-[280px] flex flex-col items-center justify-center text-center">
            {/* Background Image & Overlay */}
            <div className="absolute inset-0">
-             <img 
-               src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-               alt="Spa Treatment" 
+             <ReliableImage
+               asset={IMAGES.spaRelax}
+               alt="Spa Treatment"
                className="w-full h-full object-cover"
+               priority
              />
              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-[#14291B]/80 to-[#14291B]"></div>
            </div>

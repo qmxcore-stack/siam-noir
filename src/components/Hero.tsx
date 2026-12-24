@@ -1,32 +1,119 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Flower2 } from 'lucide-react';
+import { IMAGES } from '../lib/images';
 
-const DESKTOP_HERO_IMAGE =
-  'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_fb618e7c720cf6f4-scaled.jpeg';
-const MOBILE_HERO_IMAGE =
-  'https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-18-2026-10_47_28-PM.png';
+type HeroLoadStage = 'webp' | 'retry-webp' | 'fallback-jpg' | 'retry-jpg' | 'failed';
+
+function withRetry(url: string, attempt: number): string {
+  return `${url}?retry=${attempt}`;
+}
 
 export default function Hero() {
-  const [useFallback, setUseFallback] = useState(false);
+  const [stage, setStage] = useState<HeroLoadStage>('webp');
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const retryTimerRef = useRef<number | null>(null);
+
+  // Verify already-complete state on mount/hydration
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0 && stage === 'webp') {
+      setStage('fallback-jpg');
+    }
+  }, [stage]);
+
+  // Automatically recover if connectivity returns after total failure
+  useEffect(() => {
+    if (stage !== 'failed') return;
+    const handleOnline = () => setStage('webp');
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [stage]);
+
+  useEffect(() => {
+    return () => {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleError = () => {
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+
+    if (stage === 'webp') {
+      retryTimerRef.current = window.setTimeout(() => setStage('retry-webp'), 450);
+    } else if (stage === 'retry-webp') {
+      setStage('fallback-jpg');
+    } else if (stage === 'fallback-jpg') {
+      retryTimerRef.current = window.setTimeout(() => setStage('retry-jpg'), 900);
+    } else {
+      setStage('failed');
+    }
+  };
+
+  const handleLoad = () => {
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+  };
+
+  const desktopWebp =
+    stage === 'retry-webp' ? withRetry(IMAGES.heroDesktop.webp, 1) : IMAGES.heroDesktop.webp;
+  const mobileWebp =
+    stage === 'retry-webp' ? withRetry(IMAGES.heroMobile.webp, 1) : IMAGES.heroMobile.webp;
+  const desktopJpg =
+    stage === 'retry-jpg' ? withRetry(IMAGES.heroDesktop.fallback, 2) : IMAGES.heroDesktop.fallback;
+  const mobileJpg =
+    stage === 'retry-jpg' ? withRetry(IMAGES.heroMobile.fallback, 2) : IMAGES.heroMobile.fallback;
+
+  const useWebpSources = stage === 'webp' || stage === 'retry-webp';
 
   return (
     <section className="relative w-full bg-[#FDFBF7] pt-24 overflow-hidden">
       {/* Full Size / Full Width Image with Button Overlaid */}
-      <div className="w-full relative">
-        {useFallback ? (
-          <img
-            src="/hero-banner.png"
-            alt="Siam Noir Thai Spa & Massage"
-            className="w-full h-auto block"
-          />
+      <div className="w-full relative bg-[#14291B] aspect-[941/1672] md:aspect-[16/9]">
+        {stage === 'failed' ? (
+          <div
+            className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#14291B] to-[#0D1C13] text-[#E6DCC3]"
+            role="img"
+            aria-label="Siam Noir Thai Spa & Massage"
+          >
+            <Flower2 size={44} className="text-[#C8A86B] mb-3" strokeWidth={1.25} />
+            <span className="font-serif text-xl tracking-[0.2em] uppercase">Siam Noir</span>
+          </div>
         ) : (
-          <picture className="block w-full">
-            <source media="(min-width: 768px)" srcSet={DESKTOP_HERO_IMAGE} />
+          <picture className="block w-full h-full">
+            {useWebpSources && (
+              <source
+                media="(min-width: 768px)"
+                type="image/webp"
+                srcSet={desktopWebp}
+              />
+            )}
+            <source
+              media="(min-width: 768px)"
+              type="image/jpeg"
+              srcSet={desktopJpg}
+            />
+            {useWebpSources && (
+              <source type="image/webp" srcSet={mobileWebp} />
+            )}
             <img
-              src={MOBILE_HERO_IMAGE}
+              ref={imgRef}
+              src={mobileJpg}
               alt="Siam Noir Thai Spa & Massage"
-              className="w-full h-auto block"
-              onError={() => setUseFallback(true)}
+              width={IMAGES.heroMobile.width}
+              height={IMAGES.heroMobile.height}
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="w-full h-full object-cover block"
+              onLoad={handleLoad}
+              onError={handleError}
             />
           </picture>
         )}
